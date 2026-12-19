@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>魂のタイプ別診断</title>
+<meta name="claude:search" content="27の質問にA・B・Cで答えると、9つの魂のタイプからあなたのメインタイプとサブタイプがわかる自己理解のためのオリジナル診断アプリです。才能や強み、魂が望む生き方、潜在意識の思い込みに気づくヒントを、温かい言葉で紹介します。ネイビーとゴールドを基調にした、星と光の神秘的なデザインです。性格診断、タイプ診断、自己分析ツール。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@500;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#060c22;--navy:#0b1638;--blue:#163a7a;--deep:#0f2453;--gold:#d9b871;--gold2:#f4e2b0;--ink:#f1f2f8;--mute:#c3c9de;--line:rgba(217,184,113,.35);--card:rgba(13,28,68,.72)}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;min-height:100vh;color:var(--ink);font:17px/1.95 "Zen Kaku Gothic New","Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP",Meiryo,sans-serif;overflow-x:clip;
+background:
+ radial-gradient(1.2px 1.2px at 12% 18%,#fff8 50%,transparent 51%),
+ radial-gradient(1px 1px at 78% 12%,#fff9 50%,transparent 51%),
+ radial-gradient(1.4px 1.4px at 42% 66%,#f4e2b0aa 50%,transparent 51%),
+ radial-gradient(1px 1px at 88% 58%,#fff7 50%,transparent 51%),
+ radial-gradient(1px 1px at 24% 84%,#fff6 50%,transparent 51%),
+ radial-gradient(1.3px 1.3px at 64% 34%,#fff8 50%,transparent 51%),
+ radial-gradient(ellipse 80% 50% at 80% 0%,#1d3f86 0%,transparent 60%),
+ radial-gradient(ellipse 70% 50% at 0% 100%,#18306a 0%,transparent 65%),
+ linear-gradient(180deg,#081232 0%,#060c22 55%,#050a1c 100%);
+background-size:320px 320px,260px 260px,380px 380px,300px 300px,340px 340px,280px 280px,100% 100%,100% 100%,100% 100%;
+background-attachment:fixed}
+h1,h2,h3,.serif{font-family:"Shippori Mincho B1","Hiragino Mincho ProN","Yu Mincho",serif;font-weight:700;line-height:1.35;margin:0}
+p{margin:0 0 1em}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,a:focus-visible{outline:3px solid var(--gold2);outline-offset:3px}
+.wrap{max-width:720px;margin:0 auto;padding:28px max(18px,env(safe-area-inset-left,0px)) 24px max(18px,env(safe-area-inset-right,0px))}
+.screen{display:none}
+.screen.on{display:block;animation:fade .6s ease both}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.screen.on{animation:none}.tw{animation:none!important}}
+
+/* start */
+.hero{text-align:center;padding-top:8px}
+.emblem{width:min(78vw,380px);margin:0 auto 6px;display:block}
+.tw{animation:tw 3.6s ease-in-out infinite}
+@keyframes tw{0%,100%{opacity:.35}50%{opacity:1}}
+.hero h1{font-size:clamp(36px,9vw,52px);letter-spacing:.08em;color:var(--gold2);margin-top:4px}
+.sub{font-family:"Shippori Mincho B1",serif;font-size:clamp(17px,4.4vw,21px);color:var(--gold);margin:12px 0 26px;letter-spacing:.06em}
+.lead{text-align:left;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px 22px 8px;margin:0 auto 24px;backdrop-filter:blur(2px)}
+.facts{display:flex;flex-wrap:wrap;justify-content:center;gap:10px 18px;margin:0 0 26px;color:var(--mute);font-size:15px}
+.facts span{border-bottom:1px solid var(--line);padding-bottom:2px}
+.btn{display:block;width:100%;max-width:420px;margin:0 auto;padding:18px 24px;border:0;border-radius:999px;font-size:19px;font-weight:700;letter-spacing:.08em;color:#1a1530;background:linear-gradient(135deg,#f6e6b8,#d9b871 55%,#b8913f);box-shadow:0 8px 28px rgba(217,184,113,.28),inset 0 1px 0 #fff8;min-height:58px}
+.btn:hover{filter:brightness(1.05)}
+.btn.ghost{background:transparent;color:var(--gold2);border:1px solid var(--gold);box-shadow:none;font-weight:500}
+.note{font-size:14px;color:var(--mute);text-align:center;margin-top:16px}
+
+/* question */
+.qtop{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:10px;color:var(--gold);font-family:"Shippori Mincho B1",serif}
+.qnum{font-size:22px;letter-spacing:.06em}
+.qnum small{font-size:15px;color:var(--mute)}
+.bar{height:6px;border-radius:6px;background:rgba(255,255,255,.1);overflow:hidden;margin-bottom:30px}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#b8913f,#f4e2b0);border-radius:6px;transition:width .4s ease}
+.qcard{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:30px 24px 26px;position:relative;overflow:hidden}
+.qcard::before{content:"";position:absolute;inset:-40% -20% auto auto;width:220px;height:220px;background:radial-gradient(circle,rgba(244,226,176,.16),transparent 65%)}
+.qtext{font-size:clamp(20px,5vw,24px);line-height:1.75;margin:0 0 26px;font-family:"Shippori Mincho B1",serif;font-weight:500;min-height:4.2em;position:relative}
+.opts{display:grid;gap:12px}
+.opt{display:flex;align-items:center;gap:14px;width:100%;text-align:left;padding:16px 18px;border-radius:16px;border:1px solid rgba(217,184,113,.4);background:rgba(8,18,48,.6);min-height:64px;font-size:18px;transition:background .2s,border-color .2s}
+.opt b{flex:none;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;border:1px solid var(--gold);color:var(--gold2);font-family:"Shippori Mincho B1",serif;font-size:18px}
+.opt:hover{background:rgba(22,58,122,.55)}
+.opt.sel{background:linear-gradient(135deg,rgba(217,184,113,.3),rgba(22,58,122,.6));border-color:var(--gold2)}
+.opt.sel b{background:var(--gold);color:#1a1530}
+.nav{display:flex;justify-content:space-between;gap:12px;margin-top:22px}
+.link{background:none;border:1px solid transparent;color:var(--mute);padding:12px 6px;min-height:48px;font-size:16px;border-radius:12px}
+.link:hover{color:var(--gold2)}
+.link[disabled]{opacity:.3;cursor:default}
+.link.fw{color:var(--gold2);border-color:var(--line);padding:12px 18px}
+
+/* review & tie */
+.ttl{font-size:clamp(26px,6.5vw,34px);color:var(--gold2);text-align:center;margin-bottom:12px}
+.intro{color:var(--mute);text-align:center;margin-bottom:24px}
+.rv{list-style:none;margin:0 0 26px;padding:0;display:grid;gap:10px}
+.rv li{display:flex;gap:12px;align-items:center;background:var(--card);border:1px solid rgba(217,184,113,.22);border-radius:14px;padding:12px 14px}
+.rv .n{flex:none;color:var(--gold);font-family:"Shippori Mincho B1",serif;width:2.6em}
+.rv .t{flex:1;font-size:15px;line-height:1.6}
+.rv .a{display:block;color:var(--gold2);font-size:14px;margin-top:2px}
+.rv button{flex:none;border:1px solid var(--line);background:transparent;color:var(--gold2);border-radius:999px;padding:8px 14px;min-height:44px;font-size:14px}
+.tie .opt{font-family:"Shippori Mincho B1",serif}
+
+/* result */
+.rhead{text-align:center}
+.rhead .pre{color:var(--gold);letter-spacing:.12em;font-family:"Shippori Mincho B1",serif;margin-bottom:4px}
+.vis{width:min(72vw,320px);display:block;margin:8px auto 4px}
+.tname{font-size:clamp(38px,10vw,54px);color:var(--gold2);letter-spacing:.1em}
+.catch{font-family:"Shippori Mincho B1",serif;font-size:clamp(17px,4.4vw,20px);color:var(--ink);margin:12px auto 0;max-width:30em}
+.tabs{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:0 0 18px}
+.tabs button{border:1px solid var(--line);background:rgba(8,18,48,.6);border-radius:999px;padding:10px 18px;min-height:46px;font-family:"Shippori Mincho B1",serif;font-size:17px}
+.tabs button[aria-selected=true]{background:var(--gold);color:#1a1530;border-color:var(--gold)}
+.multi{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 20px;margin-bottom:20px;font-size:16px}
+.together{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 20px 6px;margin:0 0 26px;font-size:16px;color:var(--mute)}
+.sec{margin:34px 0 0;padding:26px 22px 10px;background:var(--card);border:1px solid rgba(217,184,113,.25);border-radius:20px}
+.sec h3{font-size:clamp(20px,5vw,23px);color:var(--gold2);margin-bottom:14px;display:flex;align-items:center;gap:10px}
+.sec h3 svg{flex:none}
+.sec ul{margin:0 0 1em;padding:0;list-style:none;display:grid;gap:8px}
+.sec li{padding-left:1.5em;position:relative}
+.sec li::before{content:"";position:absolute;left:.2em;top:.75em;width:9px;height:9px;transform:rotate(45deg);background:var(--gold);border-radius:1px}
+.belief{font-family:"Shippori Mincho B1",serif;font-size:18px;color:var(--gold2)}
+.soft{font-size:15px;color:var(--mute)}
+.msg{background:linear-gradient(160deg,rgba(217,184,113,.18),rgba(22,58,122,.45));border-color:var(--gold)}
+.msg p{font-family:"Shippori Mincho B1",serif;font-size:18px;line-height:2.05}
+.subs{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr))}
+.sc{display:flex;gap:14px;align-items:flex-start;background:rgba(8,18,48,.55);border:1px solid rgba(217,184,113,.25);border-radius:16px;padding:16px}
+.sc svg{flex:none;width:84px;height:84px}
+.sc h4{margin:0 0 4px;font-family:"Shippori Mincho B1",serif;font-size:20px;color:var(--gold2)}
+.sc p{font-size:15.5px;line-height:1.8;margin:0}
+.sc .c{color:var(--gold);font-size:14px;margin-bottom:6px;line-height:1.6}
+.close{text-align:center;color:var(--mute);margin:30px 0 26px;font-size:15.5px}
+.home{text-align:center;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:24px 20px;margin:0 0 22px}
+.home p{margin:0 0 16px;font-size:16px}
+a.btn{text-decoration:none;text-align:center}
+
+footer{max-width:720px;margin:36px auto 0;padding:18px max(18px,env(safe-area-inset-left,0px)) calc(26px + env(safe-area-inset-bottom,0px));border-top:1px solid rgba(217,184,113,.2);color:#9aa3c0;font-size:13px;line-height:1.8;text-align:center}
+footer p{margin:0 auto;max-width:44em}
+</style>
+</head>
+<body>
+<main class="wrap">
+
+<section id="start" class="screen on" aria-labelledby="t-start">
+ <div class="hero">
+  <svg id="emblem" class="emblem" viewBox="0 0 200 200" role="img" aria-label="九つの星が輪になって輝く紋章"></svg>
+  <h1 id="t-start">魂のタイプ別診断</h1>
+  <p class="sub">あなたに眠る才能と可能性を見つける</p>
+  <div class="lead">
+   <p>私たちの心の奥には、一人ひとり異なる魂の資質が息づいています。そこには、あなただけの才能や、心から望む生き方のヒントが隠れています。</p>
+   <p>この診断では、27の質問を通して、今のあなたに強く表れている魂の資質と、本来の輝きを妨げているかもしれない思い込みに気づくヒントをお届けします。</p>
+   <p>深く考えすぎず、心に浮かんだままの直感でお答えください。</p>
+  </div>
+  <div class="facts"><span>全27問</span><span>所要時間 約5分</span><span>お名前・連絡先の入力は不要</span></div>
+  <button class="btn" id="go">診断をスタートする</button>
+  <p class="note">回答内容はこの画面の中だけで使われ、どこにも送信・保存されません。</p>
+ </div>
+</section>
+
+<section id="quiz" class="screen" aria-live="polite">
+ <div class="qtop"><span class="qnum" id="qnum">Q1 <small>/ 27</small></span><span id="qhint" class="soft"></span></div>
+ <div class="bar" aria-hidden="true"><i id="bar"></i></div>
+ <div class="qcard">
+  <p class="qtext" id="qtext"></p>
+  <div class="opts" id="opts" role="group" aria-label="回答の選択肢"></div>
+ </div>
+ <div class="nav">
+  <button class="link" id="prev">‹ 前の質問へ</button>
+  <button class="link fw" id="next" hidden>次へ ›</button>
+ </div>
+</section>
+
+<section id="review" class="screen" aria-labelledby="t-review">
+ <h2 class="ttl" id="t-review">回答の確認</h2>
+ <p class="intro">全27問の回答が終わりました。<br>修正したい質問があれば「修正」を押してください。</p>
+ <ul class="rv" id="rv"></ul>
+ <button class="btn" id="toResult">診断結果を見る</button>
+</section>
+
+<section id="tie" class="screen tie" aria-labelledby="t-tie">
+ <h2 class="ttl" id="t-tie">最後に、もうひとつだけ</h2>
+ <p class="intro">あなたの中では、いくつかの魂の資質が同じくらい強く輝いています。<br>今のあなたの心に、いちばん響く言葉を選んでください。</p>
+ <div class="opts" id="tieOpts"></div>
+ <div class="nav"><button class="link" id="tieBack">‹ 回答の確認に戻る</button></div>
+</section>
+
+<section id="result" class="screen" aria-live="polite">
+ <div id="resBody"></div>
+ <p class="close">誰もが9つの魂の資質をすべて持っていて、その表れ方は一人ひとり違います。<br>この結果は、今のあなたの一面を映したもの。時期や環境によっても、輝き方は変わっていきます。</p>
+ <div class="home" id="home" hidden>
+  <p>Eternity Ray のWebサイトでは、セッションやセミナーのご案内をしています。</p>
+  <a class="btn" id="homeLink" href="#" target="_blank" rel="noopener">Webサイトへ戻る</a>
+ </div>
+ <button class="btn ghost" id="again">もう一度診断する</button>
+</section>
+
+</main>
+<footer>
+ <p>本診断は、エニアグラムの９タイプから着想を得て、独自の視点で作成した自己理解のためのオリジナル診断です。医学的・心理学的な診断や、魂の状態を客観的に測定するものではありません。</p>
+</footer>
+
+<script>
+{
+/* ===== Webサイトのリンク先（URLが決まったら '' の中に入れてください。空のままならリンクは表示されません） ===== */
+const SITE_URL = '';
+if (/^https?:\/\//.test(SITE_URL)) { document.getElementById('homeLink').href = SITE_URL; document.getElementById('home').hidden = false; }
+
+/* ===== データ ===== */
+const T = {
+ kaikaku:{name:'改革の魂',accent:'#f0b38a',
+  catch:'世界をより美しく整える、澄んだ光',
+  essence:['あなたの魂の奥には、「物事は、もっと良くなれる」という静かな確信が息づいています。','不公平や無駄に気づく感受性の鋭さは、理想を大切にする誠実さの表れです。あなたが関わった場所が少しずつ心地よく整っていくのは、決して偶然ではありません。'],
+  talents:['改善できるところを見抜く、確かな目','筋の通った判断力と、まっすぐな誠実さ','理想を言葉にして、周りに示す力','責任感を持って、最後まで丁寧に取り組む姿勢'],
+  way:'自分の信じる「より良いかたち」を、自分のペースで世界に届けていく生き方。完璧さよりも、昨日より少し良くなった今日を喜べるとき、あなたの光はいちばん穏やかに輝きます。',
+  beliefs:['きちんとできていない自分には、価値がない','間違えることは、許されない','私がやらなければ、誰も正してくれない'],
+  hints:['一日の終わりに、「今日できたこと」を3つ書き出してみましょう。','人や自分の「まあまあ良い」に、そっと丸をつけてあげましょう。','何かを改善したくなったら、まずはご自身の心と体を整えることから始めてみましょう。'],
+  message:'あなたの「もっと良くしたい」という願いは、世界への深い愛情そのものです。どうか、その厳しさの半分を、優しさとしてご自身に向けてあげてください。整えようと頑張ってきたあなたは、もう十分に美しいのです。',
+  sub:'物事を丁寧に整え、より良くしようとする誠実さが、あなたの魅力をいっそう確かなものにしています。',
+  wish:'世界を、今より少しでも良くしていきたい'},
+ hagukumi:{name:'育みの魂',accent:'#a9dcc8',
+  catch:'人の可能性を照らし育てる、あたたかな月の光',
+  essence:['あなたの魂は、誰かの中に眠る芽に、そっと光を当てることに喜びを感じます。','人の良さや可能性に気づくまなざしは、生まれ持った贈り物。あなたのそばにいると、人は自然と「私にもできるかもしれない」と思えるのです。'],
+  talents:['人の長所や可能性を見つける力','相手の気持ちに寄り添う、深い共感力','成長を信じて待てる、包容力と忍耐強さ','場の空気をあたためる、さりげない気配り'],
+  way:'与えることと受け取ることのバランスがとれた、めぐる愛の生き方。あなた自身もまた、誰かに育まれ、満たされてよい存在です。',
+  beliefs:['人の役に立っていないと、愛されない','自分のことは、後回しにするべき','頼ることは、迷惑をかけること'],
+  hints:['誰かのためにしていることを、一つだけ自分のためにもしてみましょう。','「ありがとう」と同じくらい、「手伝ってほしい」と口にする練習を。','あなたの中の小さな芽（やってみたいこと）に、水をあげる時間をつくりましょう。'],
+  message:'あなたが注いできた優しさは、たくさんの人の中で、今も静かに花を咲かせています。今度は、あなた自身があなたをいちばん大切に育てる番です。あなたの心が満たされるほど、その光は遠くまで届いていきます。',
+  sub:'人の良さに気づき、成長を支えるあたたかさが、あなたのまわりに安心を育んでいます。',
+  wish:'大切な人の成長と可能性を、そっと支えたい'},
+ jitsugen:{name:'実現の魂',accent:'#f2d27a',
+  catch:'願いを確かなかたちにする、北極星の光',
+  essence:['あなたの魂には、思い描いたビジョンを現実の世界に形づくる力が宿っています。','目標を見定め、道筋を描き、一歩ずつ進んでいく力強さ。あなたの姿は、周りの人に「願いは叶えられる」という希望を見せてくれます。'],
+  talents:['目標を明確にし、計画を立てる力','状況に応じて最善を選ぶ、判断力と行動力','最後までやり遂げる粘り強さ','周りを巻き込み、成果へと導く推進力'],
+  way:'誰かの期待のためではなく、あなたの心が本当に望むことを叶えていく生き方。結果だけでなく、そこへ向かう道のりそのものを味わえたとき、満ち足りた輝きが生まれます。',
+  beliefs:['成果を出さなければ、認めてもらえない','立ち止まることは、怠けること','弱さを見せてはいけない'],
+  hints:['目標を立てる前に、「それは本当に私が望むこと？」と心に聞いてみましょう。','予定表に、「何もしない時間」を書き込んでみましょう。','達成したことだけでなく、頑張った過程にも拍手を送りましょう。'],
+  message:'あなたがこれまで成し遂げてきたことは、あなたの力の確かな証です。そして、何も成し遂げていないときのあなたも、同じように価値ある存在です。肩の力を抜いたとき、本当に叶えたい夢が、もっと軽やかに近づいてくるでしょう。',
+  sub:'思い描いたことを形にする行動力が、あなたの願いを着実に現実へと近づけています。',
+  wish:'思い描いたことを、確かなかたちにしたい'},
+ hyogen:{name:'表現の魂',accent:'#d8b0e6',
+  catch:'唯一無二の色彩を放つ、プリズムの光',
+  essence:['あなたの魂は、世界をあなただけの感性で受け取り、あなただけの色で映し出します。','美しいものに心震わせ、言葉にならない思いを感じとる繊細さ。それは誰にも真似できない、あなたという存在の輝きです。'],
+  talents:['豊かな感受性と、洗練された美意識','心の機微を感じとり、かたちにする力','独自の視点から、新しい魅力を生み出す創造性','人の心にそっと響く、深い共感'],
+  way:'人と比べることなく、「私はこれが好き」「私はこう感じる」を大切にする生き方。あなたが自分らしく在ること自体が、誰かの勇気になります。',
+  beliefs:['ありのままの私では、わかってもらえない','特別でなければ、意味がない','感じすぎる私は、どこかおかしいのかもしれない'],
+  hints:['心が動いた瞬間を、写真や短い言葉で小さく残してみましょう。','「上手にできるか」ではなく、「心が喜ぶか」で表現を選びましょう。','気持ちの揺れも、感性が豊かな証として受けとめてあげましょう。'],
+  message:'あなたが感じてきたこと、心を揺らしてきたことのすべてが、あなたの色彩になっています。誰かと同じでなくていいのです。あなたがあなたの色で輝くとき、世界はほんの少し美しくなります。',
+  sub:'豊かな感性と自分らしさを大切にする心が、あなたの在り方に独自の彩りを添えています。',
+  wish:'私だけの感性を、自由に表現したい'},
+ tankyu:{name:'探求の魂',accent:'#9cc0ff',
+  catch:'真理の奥へと導く、静かな星の光',
+  essence:['あなたの魂は、物事の奥にある「本当のこと」を知りたいと願っています。','表面的な答えに満足せず、じっくり考え、自分なりの理解へとたどり着く。その深いまなざしは、迷う人にとっての道しるべとなります。'],
+  talents:['物事の本質を見抜く洞察力','一つのことを深く掘り下げる集中力','冷静に全体を見渡す客観性','学びを知恵に変えて、分かち合う力'],
+  way:'知ることを楽しみながら、得た知恵を暮らしや人とのつながりの中で生かしていく生き方。頭で理解したことを心と体で味わうとき、知恵は本当の力になります。',
+  beliefs:['十分に知ってからでないと、動いてはいけない','人に頼らず、自分で何とかしなければ','私には、まだ準備が足りない'],
+  hints:['調べ終える前に、小さな一歩を試してみましょう。','学んだことを、誰か一人に話してみましょう。','考えごとで頭がいっぱいのときは、散歩や深呼吸で体の感覚に戻りましょう。'],
+  message:'あなたが大切にしてきた「なぜ？」という問いは、人生をより深く、豊かにしてくれる鍵です。あなたはもう、十分に知恵を蓄えてきました。その知恵を、そっと世界に差し出してみてください。きっと誰かの心を照らすはずです。',
+  sub:'物事を深く理解しようとする探求心が、あなたの言葉や判断に確かな深みを与えています。',
+  wish:'物事の本当の意味を、深く知りたい'},
+ shinrai:{name:'信頼の魂',accent:'#f3c79a',
+  catch:'人の心に安らぎを灯す、やさしい灯火の光',
+  essence:['あなたの魂は、人と人との間に揺るぎない信頼を築くことを大切にしています。','誠実で責任感が強く、周りへの細やかな配慮を欠かさない。あなたがいるだけで、その場には「ここなら大丈夫」という安心が生まれます。'],
+  talents:['誠実さと、まっすぐな責任感','先を見通して備える力','人や場を支える、粘り強い献身','長く深い関係を育む力'],
+  way:'周りの人を信頼するのと同じくらい、ご自身と人生を信頼して歩む生き方。「きっと大丈夫」と心から思えたとき、あなたの灯はいっそう温かく輝きます。',
+  beliefs:['備えておかないと、何か悪いことが起きる','自分の判断には、自信が持てない','期待に応えなければ、居場所がなくなる'],
+  hints:['心配ごとが浮かんだら、「今、ここは大丈夫」と声に出してみましょう。','自分の直感で決めたことを、一つ実行してみましょう。','周りの人との約束と同じくらい、自分との約束も大切にしましょう。'],
+  message:'あなたがこれまで守ってきたもの、支えてきた人たちは、あなたの誠実さに深く感謝しています。どうか、その安心をご自身にも贈ってください。あなたは信じるに値する人です。そして、あなたの人生も信じてよいものなのです。',
+  sub:'誠実さと細やかな気配りが、あなたのまわりに確かな信頼と安心を築いています。',
+  wish:'安心できる、揺るぎない絆を育てたい'},
+ yorokobi:{name:'喜びの魂',accent:'#ffd98a',
+  catch:'人生をきらめかせる、太陽のような光',
+  essence:['あなたの魂は、人生という贈り物を、心ゆくまで味わいたいと願っています。','日常の中に楽しみを見つけ、人を笑顔にする明るさ。その朗らかな光は、周りの人の心まで軽やかにしていきます。'],
+  talents:['物事の明るい面を見つける前向きさ','好奇心と、楽しさを生み出す発想力','人を元気づけ、場を明るくする力','変化を楽しめる、しなやかさ'],
+  way:'楽しいことだけでなく、静かな時間や切ない気持ちも含めて、人生のすべてを味わう生き方。深さを知った喜びは、より大きな光となって人を照らします。',
+  beliefs:['楽しくしていないと、人が離れていく','つらい気持ちは、見せないほうがいい','一つのことに縛られると、自由がなくなる'],
+  hints:['楽しいことの合間に、ゆっくり「余韻」を味わう時間をつくりましょう。','寂しさや不安も、「そう感じているんだね」と受けとめてあげましょう。','一つのことを少し長く続けて、深まっていく喜びも味わってみましょう。'],
+  message:'あなたの笑顔は、思っている以上にたくさんの人を元気づけてきました。ときには、無理に明るくしなくても大丈夫です。どんな表情のあなたも、そのままで愛される存在です。心からの喜びが、またあなたを満たしてくれるでしょう。',
+  sub:'毎日に楽しみを見つける明るさが、あなたとまわりの人の心を軽やかにしています。',
+  wish:'人生の喜びを、たくさん味わい分かち合いたい'},
+ kaitaku:{name:'開拓の魂',accent:'#a6e2ff',
+  catch:'未知の世界へと翔ける、流れ星の光',
+  essence:['あなたの魂には、まだ誰も歩いていない道を切り拓く勇気が宿っています。','新しいことに心躍らせ、変化を恐れずに一歩を踏み出す力強さ。挑戦するあなたの背中は、後に続く人の希望となります。'],
+  talents:['新しい可能性を見つける先見性','未知に飛び込む勇気と決断力','困難を乗り越えていく、たくましさ','人を勇気づけ、道を示す力'],
+  way:'内なる声に従って、何歳からでも新しい扉を開けていく生き方。仲間と力を合わせ、ときに人に頼ることで、あなたの道はさらに遠くまで続いていきます。',
+  beliefs:['強くなければ、自分を守れない','人に頼ると、自由を失う','立ち止まったら、置いていかれる'],
+  hints:['信頼できる人に、弱音を一つだけ打ち明けてみましょう。','挑戦の前に、心と体の声に耳を澄ませてみましょう。','歩んできた道のりを振り返り、ここまで来たご自身をたたえましょう。'],
+  message:'あなたが切り拓いてきた道は、あなたにしか歩めない、かけがえのない道です。これからも、心がわくわくする方へ進んでください。そして、ときには翼を休めることも、新しい旅の大切な一部です。',
+  sub:'新しいことに挑む勇気が、あなたの人生に新鮮な風と広がりをもたらしています。',
+  wish:'まだ見ぬ世界へ、新しい一歩を踏み出したい'},
+ chowa:{name:'調和の魂',accent:'#d3def5',
+  catch:'すべてを包み和ませる、満月の光',
+  essence:['あなたの魂は、人と人、心と心の間に、平和をもたらすことを願っています。','異なる意見や立場を受け入れ、穏やかにつなぐ包容力。あなたのそばにいると、人は肩の力を抜き、本来の自分に戻ることができます。'],
+  talents:['多様な考えを受け入れる包容力','対立をやわらげ、人と人をつなぐ力','場の空気を穏やかに整える存在感','全体のバランスを感じとる力'],
+  way:'みんなの調和の中に、あなた自身の声もきちんと響かせる生き方。あなたが本当の気持ちを大切にすることで、より深い調和が生まれていきます。',
+  beliefs:['私が我慢すれば、丸く収まる','自分の意見を言うと、関係が壊れてしまう','私の望みは、それほど大切ではない'],
+  hints:['小さなことから、「私はこうしたい」と言葉にしてみましょう。','一日の中で、自分の気持ちを確かめる静かな時間をとりましょう。','「私は何が好き？」と問いかけ、浮かんだ答えを書き留めてみましょう。'],
+  message:'あなたの穏やかさは、たくさんの人の心をほどき、癒してきました。あなたの声もまた、この世界の調和に欠かせない大切な音色です。どうか遠慮せずに、あなたの思いを響かせてください。',
+  sub:'人と人をつなぐ穏やかさが、あなたのまわりにやすらぎと調和をもたらしています。',
+  wish:'人と人、心と心の調和を大切にしたい'}
+};
+const KEYS = Object.keys(T);
+
+const Q = [
+ ['kaikaku','「もっとこうすれば良くなるのに」と、身の回りの仕組みや習慣の改善点に自然と気づく。'],
+ ['kaikaku','筋の通らないことや不公平なことを見ると、見過ごせずに何とかしたいと心が動く。'],
+ ['kaikaku','物事を以前より良い状態に整えられたとき、深い満足感がある。'],
+ ['hagukumi','誰かが一歩成長した姿を見ると、自分のことのようにうれしくなる。'],
+ ['hagukumi','人の良いところや秘めた可能性に、本人より先に気づくことが多い。'],
+ ['hagukumi','困っている人がいると、その人が自分の力で立ち上がれるよう、そっと支えたくなる。'],
+ ['jitsugen','目標を決めると、そこまでの道筋を考えて、着実に進めていくのが得意だ。'],
+ ['jitsugen','頭の中で描いたことが形になり、成果として目に見えたとき、大きな喜びを感じる。'],
+ ['jitsugen','「やる」と決めたことは、多少の困難があっても最後までやり遂げたい。'],
+ ['hyogen','服装や暮らしの空間など、自分らしさを感じられるものを大切にしている。'],
+ ['hyogen','心が動いたことを、言葉や色、形などで表現したくなる。'],
+ ['hyogen','人と同じであることより、自分ならではの感じ方を大切にしたい。'],
+ ['tankyu','気になることがあると、納得できるまで調べたり考えたりしたくなる。'],
+ ['tankyu','物事の表面よりも、「なぜそうなるのか」という奥にある理由に興味が湧く。'],
+ ['tankyu','一人で静かに考えたり学んだりする時間が、心の栄養になっている。'],
+ ['shinrai','約束や決まりごとをきちんと守ることで、人との信頼を育てていきたい。'],
+ ['shinrai','周りの人が安心して過ごせるように、先々のことまで気を配ることが多い。'],
+ ['shinrai','長く付き合える、深くて誠実な人間関係に、心の安らぎを感じる。'],
+ ['yorokobi','毎日の暮らしの中に、小さな楽しみを見つけるのが上手なほうだ。'],
+ ['yorokobi','自分が楽しんでいると、周りの人まで明るくなっていくのがうれしい。'],
+ ['yorokobi','おいしいものや美しい景色、心地よい時間を、大切な人と分かち合いたい。'],
+ ['kaitaku','まだ誰もやっていないことや、初めての挑戦に、わくわくする。'],
+ ['kaitaku','決められた道をたどるより、自分の力で新しい道を切り拓きたい。'],
+ ['kaitaku','新しい場所や環境に飛び込むとき、不安よりも期待のほうが大きい。'],
+ ['chowa','意見が食い違っている場面で、お互いの気持ちをつなぐ役回りになることが多い。'],
+ ['chowa','人や物事の「ちょうどよいバランス」を、自然と感じ取ることができる。'],
+ ['chowa','自分の主張を通すことより、みんなが心地よくいられることを大切にしたい。']
+];
+const OPTS = [['A','とても当てはまる',2],['B','やや当てはまる',1],['C','当てはまらない',0]];
+
+/* ===== ビジュアル（オリジナルSVG） ===== */
+let uid = 0;
+const star = (x,y,r,f,cls='') => `<path class="${cls}" fill="${f}" d="M${x} ${y-r}Q${x} ${y} ${x+r} ${y}Q${x} ${y} ${x} ${y+r}Q${x} ${y} ${x-r} ${y}Q${x} ${y} ${x} ${y-r}Z"/>`;
+function dust(seed,n){let s=seed,o='';const rnd=()=>(s=(s*9301+49297)%233280)/233280;for(let i=0;i<n;i++){const a=rnd()*Math.PI*2,d=Math.sqrt(rnd())*86,x=(100+Math.cos(a)*d).toFixed(1),y=(100+Math.sin(a)*d).toFixed(1);o+=`<circle cx="${x}" cy="${y}" r="${(rnd()*.9+.3).toFixed(2)}" fill="#fff" opacity="${(rnd()*.6+.25).toFixed(2)}"/>`}return o}
+function frame(id,acc,inner,seed){
+ return `<defs>
+ <radialGradient id="bg${id}" cx="50%" cy="38%" r="70%"><stop offset="0" stop-color="#1d438d"/><stop offset=".6" stop-color="#0d1f4c"/><stop offset="1" stop-color="#070f2b"/></radialGradient>
+ <linearGradient id="g${id}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fbeec6"/><stop offset=".5" stop-color="#d9b871"/><stop offset="1" stop-color="#a98337"/></linearGradient>
+ <radialGradient id="a${id}" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="${acc}" stop-opacity=".55"/><stop offset="1" stop-color="${acc}" stop-opacity="0"/></radialGradient>
+ <clipPath id="c${id}"><circle cx="100" cy="100" r="90"/></clipPath>
+ </defs>
+ <circle cx="100" cy="100" r="96" fill="none" stroke="url(#g${id})" stroke-width="1" opacity=".6"/>
+ <circle cx="100" cy="100" r="90" fill="url(#bg${id})"/>
+ <g clip-path="url(#c${id})">${dust(seed,38)}<circle cx="100" cy="100" r="70" fill="url(#a${id})"/>${inner}</g>
+ <circle cx="100" cy="100" r="90" fill="none" stroke="url(#g${id})" stroke-width="2.2"/>
+ ${[0,90,180,270].map(d=>{const r=d*Math.PI/180;return star((100+Math.cos(r)*96).toFixed(1)*1,(100+Math.sin(r)*96).toFixed(1)*1,5,`url(#g${id})`)}).join('')}`;
+}
+const MOTIF = {
+ kaikaku(id,acc){let p=[];for(let t=0;t<=4.6*Math.PI;t+=.12){const r=4+t*4.4,a=t+Math.PI/2;p.push([(100+Math.cos(a)*r).toFixed(1),(118-Math.sin(a)*r*.82).toFixed(1)])}
+  const e=p[p.length-1];
+  return `<polyline points="${p.map(q=>q.join(',')).join(' ')}" fill="none" stroke="url(#g${id})" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M100 118 L100 44" stroke="${acc}" stroke-width="1.2" stroke-dasharray="2 5" opacity=".7"/>
+  <circle cx="100" cy="40" r="16" fill="${acc}" opacity=".25"/>${star(100,40,15,`url(#g${id})`)}${star(e[0]*1,e[1]*1,5,'#fff')}`},
+ hagukumi(id,acc){return `<mask id="m${id}"><rect width="200" height="200" fill="#fff"/><circle cx="100" cy="98" r="47" fill="#000"/></mask>
+  <circle cx="100" cy="112" r="52" fill="url(#g${id})" mask="url(#m${id})"/>
+  <path d="M100 150 C100 130 101 112 100 86" stroke="${acc}" stroke-width="3" fill="none" stroke-linecap="round"/>
+  <path d="M100 112 C86 112 72 104 68 90 C84 88 96 96 100 112Z" fill="${acc}"/>
+  <path d="M100 100 C112 98 126 88 128 72 C112 72 102 84 100 100Z" fill="${acc}" opacity=".9"/>
+  ${star(100,72,6,'#fff')}${star(76,62,3.5,`url(#g${id})`)}${star(126,52,4.5,`url(#g${id})`)}`},
+ jitsugen(id,acc){return `<linearGradient id="mt${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a4f9c"/><stop offset="1" stop-color="#0b1a42"/></linearGradient>
+  <path d="M18 178 L72 98 L94 122 L126 76 L186 178Z" fill="url(#mt${id})" stroke="url(#g${id})" stroke-width="2" stroke-linejoin="round"/>
+  <path d="M126 76 L134 104 L122 118 L118 98Z" fill="#fff" opacity=".12"/>
+  <polyline points="56,178 78,154 70,140 98,128 108,108 126,80" fill="none" stroke="#fbeec6" stroke-width="1.8" stroke-dasharray="3 4" stroke-linecap="round"/>
+  <circle cx="126" cy="44" r="20" fill="${acc}" opacity=".22"/>
+  <path d="M126 16 V72 M98 44 H154" stroke="${acc}" stroke-width=".8" opacity=".8"/>
+  ${star(126,44,15,`url(#g${id})`)}`},
+ hyogen(id,acc){const c=['#f4b9c6','#f5d49c','#c3e6c4','#acd0f4','#d3bbf0'];
+  return `<path d="M14 116 L84 101" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".9"/>
+  ${c.map((k,i)=>`<path d="M117 100 L192 ${62+i*20}" stroke="${k}" stroke-width="4.5" stroke-linecap="round" opacity=".92"/>`).join('')}
+  <path d="M100 56 L136 128 H64Z" fill="#cfe0ff" fill-opacity=".18" stroke="url(#g${id})" stroke-width="2.6" stroke-linejoin="round"/>
+  <path d="M100 56 L112 128 H64Z" fill="#fff" opacity=".1"/>
+  ${star(52,58,4,`url(#g${id})`)}${star(150,150,5,`url(#g${id})`)}`},
+ tankyu(id,acc){return `<radialGradient id="p${id}" cx="35%" cy="35%" r="70%"><stop offset="0" stop-color="#fff"/><stop offset=".35" stop-color="${acc}"/><stop offset="1" stop-color="#2a4f9c"/></radialGradient>
+  <circle cx="100" cy="100" r="76" fill="none" stroke="#fbeec6" stroke-width=".8" stroke-dasharray="1 5" opacity=".7"/>
+  <ellipse cx="100" cy="100" rx="74" ry="22" transform="rotate(-24 100 100)" fill="none" stroke="url(#g${id})" stroke-width="2"/>
+  <ellipse cx="100" cy="100" rx="58" ry="16" transform="rotate(38 100 100)" fill="none" stroke="${acc}" stroke-width="1.4" opacity=".85"/>
+  <circle cx="100" cy="100" r="24" fill="url(#p${id})"/>
+  <circle cx="163" cy="70" r="6" fill="url(#g${id})"/>${star(56,130,6,'#fff')}${star(140,150,3.5,`url(#g${id})`)}`},
+ shinrai(id,acc){let o='';for(let i=0;i<8;i++){const a=i*Math.PI/4;o+=`<circle cx="${(100+Math.cos(a)*58).toFixed(1)}" cy="${(102+Math.sin(a)*58).toFixed(1)}" r="15" fill="none" stroke="url(#g${id})" stroke-width="1.8"/>`}
+  return `${o}<radialGradient id="f${id}" cx="50%" cy="70%" r="60%"><stop offset="0" stop-color="#fff6dc"/><stop offset=".5" stop-color="${acc}"/><stop offset="1" stop-color="#d98a4a"/></radialGradient>
+  <circle cx="100" cy="104" r="30" fill="${acc}" opacity=".22"/>
+  <path d="M100 66 C120 92 118 120 100 132 C82 120 80 92 100 66Z" fill="url(#f${id})"/>
+  <path d="M100 92 C108 104 107 118 100 124 C93 118 92 104 100 92Z" fill="#fffaf0" opacity=".9"/>`},
+ yorokobi(id,acc){let r='';for(let i=0;i<16;i++){const a=i*Math.PI/8,l=i%2?56:74;r+=`<line x1="${(100+Math.cos(a)*36).toFixed(1)}" y1="${(100+Math.sin(a)*36).toFixed(1)}" x2="${(100+Math.cos(a)*l).toFixed(1)}" y2="${(100+Math.sin(a)*l).toFixed(1)}" stroke="url(#g${id})" stroke-width="${i%2?2.4:3.6}" stroke-linecap="round"/>`}
+  return `${r}<radialGradient id="s${id}" cx="40%" cy="38%" r="65%"><stop offset="0" stop-color="#fffbe9"/><stop offset=".55" stop-color="${acc}"/><stop offset="1" stop-color="#d9a441"/></radialGradient>
+  <circle cx="100" cy="100" r="28" fill="url(#s${id})"/>${star(40,44,6,'#fff')}${star(160,154,7,`url(#g${id})`)}${star(158,46,4,'#fff')}${star(44,150,4,`url(#g${id})`)}`},
+ kaitaku(id,acc){return `<linearGradient id="k${id}" x1="1" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${acc}" stop-opacity=".95"/><stop offset="1" stop-color="${acc}" stop-opacity="0"/></linearGradient>
+  <path d="M134 52 L20 150 L34 170 L150 70Z" fill="url(#k${id})"/>
+  <path d="M138 58 L52 140" stroke="#fff" stroke-width="1.6" opacity=".7" stroke-linecap="round"/>
+  <path d="M30 182 Q90 120 176 128" fill="none" stroke="#fbeec6" stroke-width="1.4" stroke-dasharray="2 6" opacity=".8"/>
+  <circle cx="144" cy="60" r="22" fill="${acc}" opacity=".25"/><circle cx="144" cy="60" r="11" fill="#fff"/>${star(144,60,20,`url(#g${id})`)}
+  ${star(60,52,4,'#fff')}${star(168,150,5,`url(#g${id})`)}`},
+ chowa(id,acc){return `<radialGradient id="mo${id}" cx="40%" cy="38%" r="65%"><stop offset="0" stop-color="#ffffff"/><stop offset=".6" stop-color="${acc}"/><stop offset="1" stop-color="#b9a46c"/></radialGradient>
+  <rect x="0" y="128" width="200" height="80" fill="#0a1c4a" opacity=".75"/>
+  <circle cx="100" cy="76" r="44" fill="${acc}" opacity=".18"/><circle cx="100" cy="76" r="30" fill="url(#mo${id})"/>
+  <line x1="10" y1="128" x2="190" y2="128" stroke="url(#g${id})" stroke-width="1.6"/>
+  ${[[28,4],[50,8],[74,12]].map(([rx,ry])=>`<ellipse cx="100" cy="146" rx="${rx}" ry="${ry}" fill="none" stroke="url(#g${id})" stroke-width="1.4" opacity=".85"/>`).join('')}
+  ${[136,154,166].map((y,i)=>`<line x1="${100-14+i*4}" y1="${y}" x2="${100+14-i*4}" y2="${y}" stroke="#fff" stroke-width="2" opacity="${.6-i*.15}" stroke-linecap="round"/>`).join('')}
+  ${star(46,48,4,'#fff')}${star(156,44,5,`url(#g${id})`)}`}
+};
+function visual(key,label=true){const id='v'+(++uid),t=T[key];
+ return `<svg viewBox="0 0 200 200" ${label?`role="img" aria-label="${t.name}を象徴するビジュアル"`:'aria-hidden="true"'}>${frame(id,t.accent,MOTIF[key](id,t.accent),KEYS.indexOf(key)*137+11)}</svg>`}
+
+/* スタート画面の紋章 */
+{const id='hero',e=document.getElementById('emblem');let s='';
+ KEYS.forEach((k,i)=>{const a=-Math.PI/2+i*2*Math.PI/9,x=100+Math.cos(a)*64,y=100+Math.sin(a)*64;
+  s+=`<line x1="100" y1="100" x2="${x.toFixed(1)}" y2="${y.toFixed(1)}" stroke="#fbeec6" stroke-width=".6" opacity=".45"/><circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="9" fill="${T[k].accent}" opacity=".22"/>${star(+x.toFixed(1),+y.toFixed(1),7,'url(#ghero)')}`});
+ e.innerHTML=frame(id,'#f4e2b0',`<circle cx="100" cy="100" r="64" fill="none" stroke="url(#ghero)" stroke-width="1.2"/>${s}<circle cx="100" cy="100" r="26" fill="#f4e2b0" opacity=".18"/>${star(100,100,22,'url(#ghero)')}<circle cx="100" cy="100" r="4" fill="#fff"/>`,7)
+  .replace(/<circle cx="([\d.]+)" cy="([\d.]+)" r="([\d.]+)" fill="#fff" opacity="([\d.]+)"\/>/g,(m,x,y,r,o,off)=>off%5===0?`<circle class="tw" style="animation-delay:${(off%17)/5}s" cx="${x}" cy="${y}" r="${r}" fill="#fff" opacity="${o}"/>`:m);}
+
+/* ===== 状態 ===== */
+let order=[],ans=[],cur=0,fromReview=false,lock=false;
+const $=id=>document.getElementById(id);
+function show(id){document.querySelectorAll('.screen').forEach(s=>s.classList.toggle('on',s.id===id));window.scrollTo({top:0,behavior:'instant'in window?'instant':'auto'})}
+
+function shuffle(){
+ for(let tries=0;tries<500;tries++){const a=Q.map((_,i)=>i);for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}
+  if(a.every((v,i)=>i===0||Q[v][0]!==Q[a[i-1]][0]))return a}
+ return Q.map((_,i)=>i)}
+
+function start(){order=shuffle();ans=new Array(Q.length).fill(null);cur=0;fromReview=false;renderQ();show('quiz')}
+
+function renderQ(){
+ const n=order.length,q=Q[order[cur]];
+ $('qnum').innerHTML=`Q${cur+1} <small>/ ${n}</small>`;
+ $('bar').style.width=((cur)/n*100)+'%';
+ $('qhint').textContent=fromReview?'回答を修正中':'';
+ $('qtext').textContent=q[1];
+ $('opts').innerHTML=OPTS.map(([l,t],i)=>`<button class="opt${ans[cur]===i?' sel':''}" data-i="${i}" aria-pressed="${ans[cur]===i}"><b>${l}</b><span>${t}</span></button>`).join('');
+ $('prev').disabled=cur===0&&!fromReview;
+ $('prev').textContent=fromReview?'‹ 回答の確認に戻る':'‹ 前の質問へ';
+ $('next').hidden=ans[cur]===null||fromReview;
+ lock=false}
+
+function choose(i){
+ if(lock)return;lock=true;ans[cur]=i;
+ document.querySelectorAll('#opts .opt').forEach((b,k)=>{b.classList.toggle('sel',k===i);b.setAttribute('aria-pressed',k===i)});
+ $('bar').style.width=((cur+1)/order.length*100)+'%';
+ setTimeout(()=>{if(fromReview){fromReview=false;renderReview();show('review')}else if(cur<order.length-1){cur++;renderQ()}else{renderReview();show('review')}lock=false},320)}
+
+function renderReview(){
+ $('rv').innerHTML=order.map((qi,i)=>`<li><span class="n">Q${i+1}</span><span class="t">${Q[qi][1]}<span class="a">${OPTS[ans[i]][0]}：${OPTS[ans[i]][1]}</span></span><button data-q="${i}" aria-label="Q${i+1}の回答を修正">修正</button></li>`).join('')}
+
+/* ===== 採点（内部のみ・非表示） ===== */
+function scores(){const s={};KEYS.forEach(k=>s[k]=0);order.forEach((qi,i)=>{s[Q[qi][0]]+=OPTS[ans[i]][2]});return s}
+function groups(s){const vals=[...new Set(Object.values(s))].sort((a,b)=>b-a);return vals.map(v=>({v,keys:KEYS.filter(k=>s[k]===v)}))}
+
+function evaluate(){
+ const s=scores(),g=groups(s),top=g[0];
+ if(top.keys.length>1){renderTie(top.keys);show('tie');return}
+ finish([top.keys[0]],s)}
+
+function renderTie(keys){
+ $('tieOpts').innerHTML=keys.map(k=>`<button class="opt" data-k="${k}"><b>☆</b><span>${T[k].wish}</span></button>`).join('')+
+  `<button class="opt" data-k="all"><b>◇</b><span>どれも同じくらい大切に感じる</span></button>`;
+ $('tieOpts').dataset.keys=keys.join(',')}
+
+function finish(mains,s){
+ const g=groups(s),mainScore=Math.max(...mains.map(k=>s[k]));
+ // サブ：メインと同点で選ばれなかったタイプ → なければ次点グループ
+ let subs=mainScore>0?KEYS.filter(k=>!mains.includes(k)&&s[k]===mainScore):[],close=true;
+ if(!subs.length){const nxt=g.find(x=>x.v<mainScore&&x.v>0);subs=nxt?nxt.keys:[];close=nxt?mainScore-nxt.v<=1:false}
+ renderResult(mains,subs,close);show('result')}
+
+/* ===== 結果表示 ===== */
+const ico=`<svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true">${star(10,10,9,'#d9b871')}</svg>`;
+function panel(k){const t=T[k];
+ return `<div class="rhead"><p class="pre">あなたの魂のタイプ</p>${visual(k)}<h2 class="tname">${t.name}</h2><p class="catch">${t.catch}</p></div>
+ <div class="sec"><h3>${ico}魂の本質</h3>${t.essence.map(p=>`<p>${p}</p>`).join('')}</div>
+ <div class="sec"><h3>${ico}本来持っている才能や強み</h3><ul>${t.talents.map(x=>`<li>${x}</li>`).join('')}</ul></div>
+ <div class="sec"><h3>${ico}魂が望んでいる生き方</h3><p>${t.way}</p></div>
+ <div class="sec"><h3>${ico}才能の発揮を妨げているかもしれない思い込み</h3>
+  <p>もしかすると、心の奥にこんな思いが隠れていることはありませんか。</p>
+  <ul>${t.beliefs.map(x=>`<li class="belief">「${x}」</li>`).join('')}</ul>
+  <p class="soft">これらは誰の心にも生まれうる、ごく自然な思いです。当てはまらなければ、気にしなくて大丈夫。「そういえば…」と気づくことそのものが、本来のあなたに還る第一歩になります。</p></div>
+ <div class="sec"><h3>${ico}本来の自分を輝かせるためのヒント</h3><ul>${t.hints.map(x=>`<li>${x}</li>`).join('')}</ul></div>
+ <div class="sec msg"><h3>${ico}あなたへのメッセージ</h3><p>${t.message}</p></div>`}
+
+function renderResult(mains,subs,close){
+ let h='';
+ if(mains.length>1){
+  h+=`<h2 class="ttl">あなたの魂のタイプ</h2><div class="multi">あなたの中では、<strong>${mains.map(k=>T[k].name).join('・')}</strong>の資質が同じくらい強く輝いています。無理に一つに絞る必要はありません。それぞれの光を、どうぞゆっくり味わってください。</div>
+  <div class="tabs" role="tablist">${mains.map((k,i)=>`<button role="tab" id="tab-${k}" aria-selected="${i===0}" aria-controls="pn-${k}" data-tab="${k}">${T[k].name}</button>`).join('')}</div>
+  ${mains.map((k,i)=>`<div role="tabpanel" id="pn-${k}" aria-labelledby="tab-${k}" ${i?'hidden':''}>${panel(k)}</div>`).join('')}`;
+ }else h+=panel(mains[0]);
+ h+=`<div class="sec"><h3>${ico}サブタイプ</h3>`;
+ if(subs.length){
+  h+=`<p>メインタイプに寄り添うように、次の資質も${close?'同じくらい強く':'あなたの中で'}輝いています。</p><div class="subs">${subs.map(k=>`<div class="sc">${visual(k,false)}<div><h4>${T[k].name}</h4><p class="c">${T[k].catch}</p><p>${T[k].sub}</p></div></div>`).join('')}</div><p></p>`;
+ }else h+=`<p>今のあなたは、メインタイプの資質がとりわけ際立って表れています。ほかの資質も、これからの日々の中で少しずつ表れてくるかもしれません。</p>`;
+ h+=`</div>`;
+ $('resBody').innerHTML=h}
+
+/* ===== イベント ===== */
+$('go').addEventListener('click',start);
+$('again').addEventListener('click',()=>{show('start')});
+$('opts').addEventListener('click',e=>{const b=e.target.closest('.opt');if(b)choose(+b.dataset.i)});
+$('prev').addEventListener('click',()=>{if(fromReview){fromReview=false;renderReview();show('review')}else if(cur>0){cur--;renderQ()}});
+$('next').addEventListener('click',()=>{if(ans[cur]===null)return;if(cur<order.length-1){cur++;renderQ()}else{renderReview();show('review')}});
+$('rv').addEventListener('click',e=>{const b=e.target.closest('button[data-q]');if(!b)return;cur=+b.dataset.q;fromReview=true;renderQ();show('quiz')});
+$('toResult').addEventListener('click',()=>{if(ans.some(a=>a===null)){const i=ans.indexOf(null);cur=i;fromReview=false;renderQ();show('quiz');return}evaluate()});
+$('tieOpts').addEventListener('click',e=>{const b=e.target.closest('.opt');if(!b)return;const keys=$('tieOpts').dataset.keys.split(','),s=scores();finish(b.dataset.k==='all'?keys:[b.dataset.k],s)});
+$('tieBack').addEventListener('click',()=>{renderReview();show('review')});
+$('resBody').addEventListener('click',e=>{const b=e.target.closest('[data-tab]');if(!b)return;
+ document.querySelectorAll('#resBody [role=tab]').forEach(t=>t.setAttribute('aria-selected',t===b));
+ document.querySelectorAll('#resBody [role=tabpanel]').forEach(p=>p.hidden=p.id!=='pn-'+b.dataset.tab)});
+document.addEventListener('keydown',e=>{if(!$('quiz').classList.contains('on')||e.metaKey||e.ctrlKey||e.altKey)return;
+ const m={a:0,b:1,c:2,'1':0,'2':1,'3':2}[e.key.toLowerCase()];if(m!==undefined)choose(m)});
+}
+</script>
+</body>
+</html>
