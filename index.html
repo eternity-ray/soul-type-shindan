@@ -430,7 +430,7 @@ function renderResult(mains,subs,close){
  }else h+=`<p>今のあなたは、メインタイプの資質がとりわけ際立って表れています。ほかの資質も、これからの日々の中で少しずつ表れてくるかもしれません。</p>`;
  h+=`</div>`;
  const nm=a=>a.map(k=>T[k].name).join('・');
- const code=`【魂のタイプ診断】${nm(mains)}${subs.length?`（サブ：${nm(subs)}）`:''}`;
+ const code=`【魂のタイプ診断】${nm(mains)}`;
  const lineHref=LINE_ID?`https://line.me/R/oaMessage/${encodeURIComponent(LINE_ID)}/?${encodeURIComponent(code)}`:'';
  h+=`<div class="sec line"><h3>${ico}詳しい解説は、公式LINEから</h3><p>才能や強み、魂が望む生き方、才能の発揮を妨げているかもしれない思い込み、輝くためのヒント、あなたへのメッセージなど、詳しい解説は公式LINEからお届けします。</p><p class="soft">${lineHref?'下のボタンを押すと、診断結果が入力された状態でLINEのトークが開きます。そのまま送信してください。':'下の診断結果をコピーして、公式LINEのトークに送信してください。'}</p><p class="code" id="lineCode">${code}</p>${lineHref?`<a class="btn" href="${lineHref}" target="_blank" rel="noopener">公式LINEで詳しい解説を受け取る</a>`:''}<button class="btn ghost" data-copy>結果をコピーする</button></div>`;
  $('resBody').innerHTML=h}
